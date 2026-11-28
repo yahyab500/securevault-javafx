@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox alignment="CENTER" spacing="16.0" 
+      xmlns="http://javafx.com/javafx/21" 
+      xmlns:fx="http://javafx.com/fxml/1" 
+      fx:controller="com.emsi.passwordmanager.ui.controller.RegisterController"
+      style="-fx-background-color: #1a1e29;">
+    
+    <padding>
+        <Insets top="30" right="40" bottom="30" left="40"/>
+    </padding>
+
+    <VBox alignment="CENTER" spacing="4.0">
+        <Label text="🔐" style="-fx-font-size: 40px;"/>
+        <Label text="Nouveau Coffre-Fort" style="-fx-font-size: 20px; -fx-font-weight: bold; -fx-text-fill: #ffffff;"/>
+        <Label text="Définissez votre mot de passe maître (ne l'oubliez pas !)" style="-fx-font-size: 11px; -fx-text-fill: #95a5a6;"/>
+    </VBox>
+
+    <VBox spacing="12.0" maxWidth="360.0">
+        <VBox spacing="4.0">
+            <Label text="Nom d'utilisateur" style="-fx-text-fill: #bdc3c7; -fx-font-weight: bold;"/>
+            <TextField fx:id="usernameField" promptText="ex: ihssane" styleClass="text-field"/>
+        </VBox>
+
+        <VBox spacing="4.0">
+            <Label text="Rôle du compte (F2)" style="-fx-text-fill: #bdc3c7; -fx-font-weight: bold;"/>
+            <ComboBox fx:id="roleComboBox" maxWidth="Infinity" styleClass="combo-box"/>
+        </VBox>
+
+        <VBox spacing="4.0">
+            <Label text="Mot de passe maître" style="-fx-text-fill: #bdc3c7; -fx-font-weight: bold;"/>
+            <PasswordField fx:id="passwordField" promptText="Min 8 car, Maj, Min, Chiffre, Symbole" styleClass="password-field"/>
+        </VBox>
+
+        <VBox spacing="4.0">
+            <Label text="Confirmer le mot de passe" style="-fx-text-fill: #bdc3c7; -fx-font-weight: bold;"/>
+            <PasswordField fx:id="confirmPasswordField" promptText="••••••••" styleClass="password-field" onAction="#handleRegister"/>
+        </VBox>
+
+        <Label fx:id="errorLabel" wrapText="true" 
+               style="-fx-text-fill: #e74c3c; -fx-font-size: 11px; -fx-font-weight: bold;"/>
+
+        <Button text="Créer mon coffre" maxWidth="Infinity" onAction="#handleRegister" 
+                styleClass="button-success" style="-fx-padding: 10px; -fx-font-size: 13px;"/>
+
+        <HBox alignment="CENTER" spacing="6.0">
+            <Label text="Déjà un coffre ?" style="-fx-text-fill: #7f8c8d;"/>
+            <Hyperlink text="Se connecter" onAction="#handleGoToLogin" 
+                       style="-fx-text-fill: #3498db; -fx-font-weight: bold;"/>
+        </HBox>
+    </VBox>
+
+</VBox>
+

@@ -1,0 +1,3 @@
+com\emsi\passwordmanager\service\PasswordStrengthServiceTest.class
+com\emsi\passwordmanager\service\CryptoServiceTest.class
+com\emsi\passwordmanager\service\PasswordPolicyServiceTest.class

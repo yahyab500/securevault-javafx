@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.chart.PieChart?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox spacing="18.0" xmlns="http://javafx.com/javafx/21" 
+      xmlns:fx="http://javafx.com/fxml/1" 
+      fx:controller="com.emsi.passwordmanager.ui.controller.DashboardController"
+      style="-fx-background-color: transparent;">
+
+    <!-- En-tête -->
+    <VBox spacing="4.0">
+        <Label text="Tableau de Bord de Sécurité" 
+               style="-fx-font-size: 22px; -fx-font-weight: bold; -fx-text-fill: #ffffff;"/>
+        <Label text="Audit en direct de l'hygiène de vos mots de passe et métriques (F12)" 
+               style="-fx-font-size: 12px; -fx-text-fill: #95a5a6;"/>
+    </VBox>
+
+    <!-- Cartes KPI (Statistiques) -->
+    <GridPane hgap="16" vgap="16">
+        <columnConstraints>
+            <ColumnConstraints percentWidth="25"/>
+            <ColumnConstraints percentWidth="25"/>
+            <ColumnConstraints percentWidth="25"/>
+            <ColumnConstraints percentWidth="25"/>
+        </columnConstraints>
+
+        <!-- Total -->
+        <VBox styleClass="stat-card" GridPane.columnIndex="0">
+            <Label text="Total Identifiants" styleClass="stat-title"/>
+            <Label fx:id="totalEntriesLabel" text="0" styleClass="stat-number"/>
+        </VBox>
+
+        <!-- Faibles -->
+        <VBox styleClass="stat-card" GridPane.columnIndex="1">
+            <Label text="Mots de passe faibles" styleClass="stat-title"/>
+            <Label fx:id="weakCountLabel" text="0" styleClass="stat-number" style="-fx-text-fill: #e74c3c;"/>
+        </VBox>
+
+        <!-- Doublons -->
+        <VBox styleClass="stat-card" GridPane.columnIndex="2">
+            <Label text="Doublons détectés" styleClass="stat-title"/>
+            <Label fx:id="duplicateCountLabel" text="0" styleClass="stat-number" style="-fx-text-fill: #e67e22;"/>
+        </VBox>
+
+        <!-- Expirés -->
+        <VBox styleClass="stat-card" GridPane.columnIndex="3">
+            <Label text="Identifiants expirés" styleClass="stat-title"/>
+            <Label fx:id="expiredCountLabel" text="0" styleClass="stat-number" style="-fx-text-fill: #f1c40f;"/>
+        </VBox>
+    </GridPane>
+
+    <!-- Score global de santé du coffre -->
+    <VBox spacing="8.0" styleClass="stat-card">
+        <HBox alignment="CENTER_LEFT">
+            <Label text="Indice Global de Santé du Coffre :" style="-fx-font-weight: bold; -fx-text-fill: #ffffff;" HBox.hgrow="ALWAYS"/>
+            <Label fx:id="healthScoreLabel" text="100%"/>
+        </HBox>
+        <ProgressBar fx:id="healthScoreBar" maxWidth="Infinity" progress="1.0" prefHeight="10.0"/>
+    </VBox>
+
+    <!-- Graphique et Recommandations -->
+    <HBox spacing="18.0" VBox.vgrow="ALWAYS">
+        <!-- Répartition par catégorie (PieChart) -->
+        <VBox spacing="8.0" styleClass="stat-card" HBox.hgrow="ALWAYS">
+            <Label text="Répartition par Catégorie" style="-fx-font-weight: bold; -fx-text-fill: #ffffff;"/>
+            <PieChart fx:id="categoryPieChart" prefHeight="260.0"/>
+        </VBox>
+
+        <!-- Recommandations d'action -->
+        <VBox spacing="10.0" styleClass="stat-card" prefWidth="420.0">
+            <Label text="🛡️ Recommandations de Sécurité" style="-fx-font-weight: bold; -fx-text-fill: #ffffff;"/>
+            <ScrollPane fitToWidth="true" style="-fx-background-color: transparent; -fx-background: transparent;" VBox.vgrow="ALWAYS">
+                <VBox fx:id="recommendationsBox" spacing="10.0"/>
+            </ScrollPane>
+        </VBox>
+    </HBox>
+
+</VBox>
+

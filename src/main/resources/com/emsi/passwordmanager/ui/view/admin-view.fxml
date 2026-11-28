@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox spacing="18.0" xmlns="http://javafx.com/javafx/21" 
+      xmlns:fx="http://javafx.com/fxml/1" 
+      fx:controller="com.emsi.passwordmanager.ui.controller.AdminController"
+      style="-fx-background-color: transparent;">
+
+    <!-- En-tête -->
+    <HBox alignment="CENTER_LEFT">
+        <VBox HBox.hgrow="ALWAYS">
+            <Label text="Module d'Administration &amp; Journal d'Audit" 
+                   style="-fx-font-size: 22px; -fx-font-weight: bold; -fx-text-fill: #ffffff;"/>
+            <Label text="Gestion des comptes utilisateurs et surveillance de sécurité (F2, F6, F7)" 
+                   style="-fx-font-size: 12px; -fx-text-fill: #95a5a6;"/>
+        </VBox>
+        <Button text="🔄 Actualiser" onAction="#loadData" styleClass="button-secondary"/>
+    </HBox>
+
+    <!-- Gestion des Utilisateurs (F6) -->
+    <VBox spacing="8.0" VBox.vgrow="ALWAYS">
+        <Label text="👥 Comptes Utilisateurs Enregistrés" style="-fx-font-weight: bold; -fx-text-fill: #ffffff; -fx-font-size: 14px;"/>
+        <TableView fx:id="userTable" prefHeight="220.0" styleClass="table-view">
+            <columns>
+                <TableColumn fx:id="userIdColumn" text="ID" prefWidth="60.0"/>
+                <TableColumn fx:id="userUsernameColumn" text="Nom d'utilisateur" prefWidth="180.0"/>
+                <TableColumn fx:id="userRoleColumn" text="Rôle" prefWidth="100.0"/>
+                <TableColumn fx:id="userStatusColumn" text="Statut" prefWidth="120.0"/>
+                <TableColumn fx:id="userLockColumn" text="Verrouillage Sécurité" prefWidth="220.0"/>
+                <TableColumn fx:id="userActionsColumn" text="Actions Admin" prefWidth="240.0"/>
+            </columns>
+            <columnResizePolicy>
+                <TableView fx:constant="CONSTRAINED_RESIZE_POLICY"/>
+            </columnResizePolicy>
+        </TableView>
+    </VBox>
+
+    <!-- Journal d'Audit (F7) -->
+    <VBox spacing="8.0" VBox.vgrow="ALWAYS">
+        <Label text="📜 Journal d'Audit &amp; Historique des Opérations (F7 - Sans Secrets)" 
+               style="-fx-font-weight: bold; -fx-text-fill: #ffffff; -fx-font-size: 14px;"/>
+        <TableView fx:id="auditTable" prefHeight="220.0" styleClass="table-view">
+            <columns>
+                <TableColumn fx:id="auditTimestampColumn" text="Horodatage" prefWidth="170.0"/>
+                <TableColumn fx:id="auditUserColumn" text="Utilisateur" prefWidth="140.0"/>
+                <TableColumn fx:id="auditActionColumn" text="Événement" prefWidth="180.0"/>
+                <TableColumn fx:id="auditDetailsColumn" text="Détails de l'opération" prefWidth="350.0"/>
+            </columns>
+            <columnResizePolicy>
+                <TableView fx:constant="CONSTRAINED_RESIZE_POLICY"/>
+            </columnResizePolicy>
+        </TableView>
+    </VBox>
+
+</VBox>
+

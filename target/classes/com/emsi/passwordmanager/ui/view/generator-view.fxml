@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox spacing="20.0" xmlns="http://javafx.com/javafx/21" 
+      xmlns:fx="http://javafx.com/fxml/1" 
+      fx:controller="com.emsi.passwordmanager.ui.controller.GeneratorController"
+      style="-fx-background-color: transparent;">
+
+    <!-- En-tête -->
+    <VBox spacing="4.0">
+        <Label text="Générateur &amp; Analyseur de Mots de Passe" 
+               style="-fx-font-size: 22px; -fx-font-weight: bold; -fx-text-fill: #ffffff;"/>
+        <Label text="Création de clés cryptographiques fortes basées sur SecureRandom (F8, F9)" 
+               style="-fx-font-size: 12px; -fx-text-fill: #95a5a6;"/>
+    </VBox>
+
+    <!-- Zone de sortie du mot de passe généré -->
+    <HBox spacing="10.0" alignment="CENTER_LEFT" 
+          style="-fx-background-color: #242b3d; -fx-padding: 16px; -fx-background-radius: 8px;">
+        <TextField fx:id="passwordOutput" HBox.hgrow="ALWAYS" 
+                   style="-fx-font-size: 16px; -fx-font-family: 'Consolas', 'Courier New', monospace; -fx-font-weight: bold;"/>
+        <Button text="🔄 Regénérer" onAction="#generateAndAnalyze" styleClass="button-secondary"/>
+        <Button text="📋 Copier" onAction="#handleCopy" styleClass="button-success"/>
+    </HBox>
+
+    <!-- Évaluation de la force (F9) -->
+    <VBox spacing="10.0" styleClass="stat-card">
+        <HBox alignment="CENTER_LEFT" spacing="12.0">
+            <Label text="Résistance Cryptographique :" style="-fx-font-weight: bold; -fx-text-fill: #ffffff; -fx-font-size: 14px;"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Label fx:id="strengthLevelLabel" text="Fort (82/100)" 
+                   style="-fx-background-color: #27ae60; -fx-text-fill: white; -fx-font-weight: bold; -fx-padding: 3 12; -fx-background-radius: 12px;"/>
+        </HBox>
+
+        <ProgressBar fx:id="strengthBar" maxWidth="Infinity" progress="0.9" prefHeight="10.0"/>
+
+        <HBox spacing="16.0">
+            <Label fx:id="entropyLabel" text="Entropie de Shannon : 92.4 bits" style="-fx-text-fill: #3498db; -fx-font-size: 11px;"/>
+        </HBox>
+
+        <Label fx:id="feedbackLabel" text="" wrapText="true" style="-fx-font-size: 12px;"/>
+    </VBox>
+
+    <!-- Options de paramétrage (F8) -->
+    <VBox spacing="16.0" styleClass="stat-card">
+        <Label text="Paramètres de Génération" style="-fx-font-size: 15px; -fx-font-weight: bold; -fx-text-fill: #ffffff;"/>
+
+        <!-- Curseur Longueur -->
+        <VBox spacing="6.0">
+            <HBox>
+                <Label text="Longueur du mot de passe :" style="-fx-text-fill: #bdc3c7;" HBox.hgrow="ALWAYS"/>
+                <Label fx:id="lengthValueLabel" text="16" style="-fx-font-weight: bold; -fx-text-fill: #3498db;"/>
+            </HBox>
+            <Slider fx:id="lengthSlider" min="6" max="64" value="16" blockIncrement="1" showTickMarks="true" majorTickUnit="10"/>
+        </VBox>
+
+        <!-- Sélecteurs de jeux de caractères -->
+        <GridPane hgap="24" vgap="12">
+            <CheckBox fx:id="upperCheck" text="Majuscules (A-Z)" selected="true" 
+                      style="-fx-text-fill: #ffffff; -fx-font-size: 13px;" GridPane.columnIndex="0" GridPane.rowIndex="0"/>
+            <CheckBox fx:id="lowerCheck" text="Minuscules (a-z)" selected="true" 
+                      style="-fx-text-fill: #ffffff; -fx-font-size: 13px;" GridPane.columnIndex="1" GridPane.rowIndex="0"/>
+            <CheckBox fx:id="digitsCheck" text="Chiffres (0-9)" selected="true" 
+                      style="-fx-text-fill: #ffffff; -fx-font-size: 13px;" GridPane.columnIndex="0" GridPane.rowIndex="1"/>
+            <CheckBox fx:id="symbolsCheck" text="Symboles spéciaux (!@#$...)" selected="true" 
+                      style="-fx-text-fill: #ffffff; -fx-font-size: 13px;" GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+            <CheckBox fx:id="excludeAmbiguousCheck" text="Exclure les caractères ambigus (i, l, 1, L, o, 0, O)" 
+                      style="-fx-text-fill: #ffffff; -fx-font-size: 13px;" GridPane.columnIndex="0" GridPane.columnSpan="2" GridPane.rowIndex="2"/>
+        </GridPane>
+    </VBox>
+
+</VBox>
+

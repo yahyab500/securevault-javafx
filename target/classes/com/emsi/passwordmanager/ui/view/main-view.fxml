@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21" 
+            xmlns:fx="http://javafx.com/fxml/1" 
+            fx:controller="com.emsi.passwordmanager.ui.controller.MainController"
+            prefHeight="720.0" prefWidth="1100.0"
+            style="-fx-background-color: #1a1e29;">
+
+    <!-- Barre latérale (Sidebar) -->
+    <left>
+        <VBox spacing="14.0" prefWidth="240.0" styleClass="sidebar">
+            <!-- Profil utilisateur -->
+            <VBox spacing="6.0" alignment="CENTER" style="-fx-padding: 10 0 20 0; -fx-border-color: transparent transparent #242b3d transparent;">
+                <Label text="👤" style="-fx-font-size: 36px;"/>
+                <Label fx:id="usernameLabel" text="Utilisateur" style="-fx-font-size: 16px; -fx-font-weight: bold; -fx-text-fill: #ffffff;"/>
+                <Label fx:id="roleBadge" text="USER"/>
+            </VBox>
+
+            <!-- Navigation -->
+            <VBox spacing="6.0" VBox.vgrow="ALWAYS">
+                <Button fx:id="navVaultButton" text="🔑  Mon Coffre" maxWidth="Infinity" 
+                        onAction="#showVault" styleClass="nav-button"/>
+                <Button fx:id="navGeneratorButton" text="⚡  Générateur" maxWidth="Infinity" 
+                        onAction="#showGenerator" styleClass="nav-button"/>
+                <Button fx:id="navDashboardButton" text="📊  Tableau de Bord" maxWidth="Infinity" 
+                        onAction="#showDashboard" styleClass="nav-button"/>
+                <Button fx:id="navAdminButton" text="⚙️  Administration" maxWidth="Infinity" 
+                        onAction="#showAdmin" styleClass="nav-button"/>
+            </VBox>
+
+            <!-- Bouton Déconnexion -->
+            <Button text="🚪  Verrouiller" maxWidth="Infinity" onAction="#handleLogout" 
+                    styleClass="button-danger" style="-fx-background-radius: 6px; -fx-padding: 10px;"/>
+        </VBox>
+    </left>
+
+    <!-- Zone de contenu centrale -->
+    <center>
+        <StackPane fx:id="contentArea" style="-fx-padding: 24px; -fx-background-color: #1a1e29;">
+            <!-- Contenu dynamique chargé par FXML -->
+        </StackPane>
+    </center>
+
+</BorderPane>
+
